@@ -37,7 +37,7 @@ public class Generator {
         parsed.getMessages().forEach(LOGGER::info);
         OpenAPI spec = parsed.getOpenAPI();
 
-        LOGGER.info("spec is {}", spec);
+        // LOGGER.info("spec is {}", spec);
         statisticsBuilders = configuration.getStatisticsBuilders(spec);
 
         CoverageOutputReader reader = new FileSystemOutputReader(getInputPath());
