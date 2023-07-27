@@ -8,6 +8,8 @@ import com.github.viclovsky.swagger.coverage.core.results.Results;
 import com.github.viclovsky.swagger.coverage.core.results.builder.core.StatisticsBuilder;
 import io.swagger.parser.OpenAPIParser;
 import io.swagger.v3.oas.models.OpenAPI;
+import io.swagger.v3.parser.core.models.AuthorizationValue;
+import io.swagger.v3.parser.core.models.ParseOptions;
 import io.swagger.v3.parser.core.models.SwaggerParseResult;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -22,18 +24,21 @@ public class Generator {
     private static final Logger LOGGER = LoggerFactory.getLogger(Generator.class);
 
     private URI specPath;
+    private List<AuthorizationValue> specAuths;
+
     private Path inputPath;
 
     private Path configurationPath;
 
-    private OpenAPIParser parser = new OpenAPIParser();
+    private final OpenAPIParser parser = new OpenAPIParser();
 
     private List<StatisticsBuilder> statisticsBuilders = new ArrayList<>();
 
     public void run() {
         Configuration configuration = ConfigurationBuilder.build(configurationPath);
-
-        SwaggerParseResult parsed = parser.readLocation(specPath.toString(), null, configuration.getParseOptions());
+        ParseOptions parseOptions = new ParseOptions();
+        parseOptions.setResolve(true);
+        SwaggerParseResult parsed = parser.readLocation(specPath.toString(), specAuths, parseOptions);
         parsed.getMessages().forEach(LOGGER::info);
         OpenAPI spec = parsed.getOpenAPI();
 
@@ -41,7 +46,7 @@ public class Generator {
         statisticsBuilders = configuration.getStatisticsBuilders(spec);
 
         CoverageOutputReader reader = new FileSystemOutputReader(getInputPath());
-        reader.getOutputs().forEach(o -> processFile(o));
+        reader.getOutputs().forEach(this::processFile);
 
         Results result = new Results();
 
@@ -68,6 +73,15 @@ public class Generator {
 
     public Generator setSpecPath(URI specPath) {
         this.specPath = specPath;
+        return this;
+    }
+
+    public List<AuthorizationValue> getSpecAuths() {
+        return specAuths;
+    }
+
+    public Generator setSpecAuths(List<AuthorizationValue> specAuths) {
+        this.specAuths = specAuths;
         return this;
     }
 
