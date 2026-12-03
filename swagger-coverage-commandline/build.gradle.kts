@@ -37,3 +37,8 @@ tasks {
         workingDir(buildDir)
     }
 }
+
+// Resolve bundled dependencies relative to this JAR, including in long Windows installation paths.
+tasks.jar {
+    manifest.attributes["Class-Path"] = configurations.runtimeClasspath.get().files.joinToString(" ") { it.name }
+}

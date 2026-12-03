@@ -144,7 +144,7 @@
                     <div class="tab-content" id="details-content">
                         <div class="tab-pane fade show active" id="condition" role="tabpanel" aria-labelledby="condition-tab">
                             <@condition.list
-                                coverage=data.coverageOperationMap.full + data.coverageOperationMap.party + data.coverageOperationMap.empty
+                                coverage=data.coverageOperationMap.full + data.coverageOperationMap.party + data.coverageOperationMap.empty + data.coverageOperationMap.notApplicable
                                 prefix="condition"/>
                         </div>
                         <div class="tab-pane fade" id="full" role="tabpanel" aria-labelledby="full-tab">

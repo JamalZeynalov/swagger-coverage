@@ -25,6 +25,9 @@ public class ConditionStatisticsBuilder extends StatisticsOperationPostBuilder {
         conditionCounter.updateCovered(operationResult.getCoveredConditionCount());
 
         switch (operationResult.getState()) {
+            case NOT_APPLICABLE:
+                coverageOperationMap.getNotApplicable().add(operation);
+                break;
             case PARTY:
                 coverageOperationMap.addParty(operation);
                 break;

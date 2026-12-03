@@ -45,10 +45,6 @@ public class TagStatisticsBuilder extends StatisticsOperationPostBuilder {
                 .filter(entry -> entry.getValue().getTags() != null)
                 .collect(toMap(Map.Entry::getKey, entry -> entry.getValue().getTags()));
 
-        operationToTag.forEach((key, value) -> value.stream()
-                .filter(tag -> tagCoverageMap.containsKey(tag))
-                .forEach(tag -> tagCoverageMap.get(tag).addOperation(key)));
-
         return this;
     }
 
@@ -59,6 +55,7 @@ public class TagStatisticsBuilder extends StatisticsOperationPostBuilder {
                 value.stream()
                         .filter(tag -> tagCoverageMap.containsKey(tag))
                         .forEach(tag -> tagCoverageMap.get(tag)
+                        .addOperation(operation)
                         .updateCallCount(operationResult.getProcessCount())
                         .incrementByState(operationResult.getState())
                         .updateAllConditionCount(operationResult.getAllConditionCount())

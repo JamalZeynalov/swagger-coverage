@@ -1,6 +1,8 @@
 package com.github.viclovsky.swagger.coverage.configuration;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.JsonMappingException;
+import com.fasterxml.jackson.databind.JsonNode;
 import com.github.viclovsky.swagger.coverage.configuration.options.ConfigurationOptions;
 import com.github.viclovsky.swagger.coverage.core.results.builder.core.StatisticsBuilder;
 import com.github.viclovsky.swagger.coverage.core.results.builder.postbuilder.ConditionStatisticsBuilder;
@@ -44,8 +46,15 @@ public class ConfigurationBuilder {
         ObjectMapper mapper = new ObjectMapper();
         try {
             if (path != null) {
-                options = mapper.readValue(path.toFile(), ConfigurationOptions.class);
+                JsonNode config = mapper.readTree(path.toFile());
+                options = mapper.treeToValue(config, ConfigurationOptions.class);
+                options.normalizeLegacyPaths(config.path("rules").path("paths").path("enable").asBoolean(false));
             }
+        } catch (JsonMappingException e) {
+            if (e.getPath().stream().anyMatch(ref -> "exclusions".equals(ref.getFieldName()))) {
+                throw new IllegalArgumentException("Invalid exclusions configuration: " + e.getMessage(), e);
+            }
+            LOGGER.info("can't read configuration, use default configuration");
         } catch (IOException e) {
             LOGGER.info("can't read configuration, use default configuration");
         }

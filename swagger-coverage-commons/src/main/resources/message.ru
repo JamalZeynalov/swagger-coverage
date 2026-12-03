@@ -77,3 +77,4 @@ predicate.PropertyValueConditionPredicate.name=Все значения проп�
 predicate.PropertyValueConditionPredicate.description=Проверка, что метод вызван со всеми описанным в enum проперти
 predicate.PropertyValueNotOnlyConditionPredicate.name=Значения не только из списка
 predicate.PropertyValueNotOnlyConditionPredicate.description=Проверка, что метод вызывался со значением, которое не описано в enum проперти
+details.operation.no_applicable_conditions=Нет применимых проверок
