@@ -16,7 +16,7 @@ public class PropertyNotOnlyEnumValuesRule extends PropertyConditionRule {
         if (schema != null && name != null && mediaTypeName != null
                 && enums != null && !enums.isEmpty()) {
             return new SinglePredicateCondition(
-                    String.format("«%s» contains all values from enum %s", name, enums),
+                    String.format("«%s» contains a value outside enum %s", name, enums),
                     "",
                     new PropertyValueNotOnlyConditionPredicate(mediaTypeName, name, enums)
             );
