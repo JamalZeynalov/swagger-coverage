@@ -20,9 +20,10 @@ public class PropertyValueConditionPredicate extends PropertyConditionPredicate 
 
     @Override
     public boolean postCheck() {
-        reason = "Checked values: " + currentValue.toString();
-        currentValue.removeAll(expectedValue);
-        return !currentValue.isEmpty();
+        List<String> missingValues = new ArrayList<>(expectedValue);
+        missingValues.removeAll(currentValue);
+        reason = missingValues.isEmpty() ? null : "Missing enum values: " + missingValues;
+        return missingValues.isEmpty();
     }
 
     @Override

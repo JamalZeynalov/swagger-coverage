@@ -20,13 +20,8 @@ public class PropertyValueNotOnlyConditionPredicate extends PropertyConditionPre
 
     @Override
     public boolean postCheck() {
-        boolean covered = currentValue.containsAll(expectedValue);
-
-        if (!covered) {
-            expectedValue.removeAll(currentValue);
-            reason = "Missed values " + expectedValue.toString();
-        }
-
+        boolean covered = currentValue.stream().anyMatch(value -> value != null && !expectedValue.contains(value));
+        reason = covered ? null : "No value outside the enum was recorded. Checked values: " + currentValue;
         return covered;
     }
 
