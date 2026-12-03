@@ -94,11 +94,15 @@
                     ${operationResult.processCount} ${i18["details.operation.calls"]}
                 </div>
                 <div class="col-4">
+                    <#if operationResult.state == "NOT_APPLICABLE">
+                        ${i18["details.operation.no_applicable_conditions"]}
+                    <#else>
                     <@ui.progress
                     full=operationResult.allConditionCount
                     current=operationResult.coveredConditionCount
                     postfix=i18["details.conditionprogress.postfix"]
                     />
+                    </#if>
                 </div>
             </div>
         </div>

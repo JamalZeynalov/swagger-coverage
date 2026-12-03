@@ -5,4 +5,5 @@ public enum CoverageState {
     PARTY,
     EMPTY,
     DEPRECATED,
+    NOT_APPLICABLE,
 }

@@ -11,6 +11,12 @@ public class CoverageOperationMap {
     private Set<OperationKey> empty = new HashSet<>();
     private Set<OperationKey> deprecated = new HashSet<>();
 
+    private final Set<OperationKey> notApplicable = new HashSet<>();
+
+    public Set<OperationKey> getNotApplicable() {
+        return notApplicable;
+    }
+
     protected CoverageCounter counter = new CoverageCounter();
 
     public CoverageOperationMap addFull(OperationKey operation) {

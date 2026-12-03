@@ -20,6 +20,9 @@ public class TagCoverage {
     }
 
     public TagCoverage updateState() {
+        if (state == CoverageState.NOT_APPLICABLE && coverageCounter.getAll() == 0) {
+            return this;
+        }
         if (conditionCounter.getCovered() == 0) {
             state = CoverageState.EMPTY;
         } else {
@@ -44,6 +47,9 @@ public class TagCoverage {
     }
 
     public TagCoverage incrementByState(CoverageState state) {
+        if (state == CoverageState.NOT_APPLICABLE && coverageCounter.getAll() == 0) {
+            this.state = state;
+        }
         this.coverageCounter.incrementByState(state);
         return this;
     }
